@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate - Sambandha Nepal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: 'Poppins', sans-serif; margin:0; padding:0; background:#f4f4f9; color:#222; transition: all 0.3s ease; }
+
+    /* Header */
+    header {
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap:wrap;
+      padding:15px 5%;
+      background:#003366;
+    }
+    .logo-container { display:flex; align-items:center; gap:10px; }
+    .logo-img { width:50px; height:auto; }
+    .logo-container h1 { color:white; font-size:1.2rem; font-weight:600; }
+    nav ul { display:flex; list-style:none; gap:20px; flex-wrap:wrap; align-items:center; }
+    nav a, #lang-toggle { color:white; text-decoration:none; font-weight:500; font-size:1rem; background:none; border:none; cursor:pointer; transition:0.3s; }
+    nav a.active { border-bottom: 2px solid #ffb703; padding-bottom:2px; }
+    nav a:hover { color:#f4c542; }
+
+    /* Hero Section */
+    .hero { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; padding:50px 5%; background:#083b6f; color:white; }
+    .hero.small { padding:30px 5%; }
+    .hero-content { max-width:600px; }
+    .hero-content h2 { font-size:2rem; margin-bottom:1rem; }
+    .hero-content p { font-size:1rem; line-height:1.6; }
+    .hero-logo-right img { width:150px; height:auto; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+
+    /* Donate Section */
+    .donate-section { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:25px; padding:50px 5%; max-width:1200px; margin:0 auto; }
+    .donate-left, .donate-right { background:white; padding:25px; border-radius:12px; box-shadow:0 3px 8px rgba(0,0,0,0.1); text-align:center; }
+    .donate-left h3, .donate-right h3 { margin-bottom:20px; color:#003366; }
+    .qr-box img { width:200px; max-width:80%; margin-bottom:20px; }
+    .btn { display:inline-block; background:#0066cc; color:white; text-decoration:none; padding:12px 25px; border-radius:8px; font-weight:600; transition:0.3s; }
+    .btn:hover { background:#004a99; }
+    .donate-right form { display:flex; flex-direction:column; gap:12px; }
+    .donate-right input, .donate-right textarea { padding:12px; border-radius:6px; border:1px solid #ccc; font-size:15px; width:100%; }
+    .donate-right button { border:none; cursor:pointer; }
+
+    /* Footer */
+    footer { background:#003366; color:white; text-align:center; padding:15px 0; font-size:0.9rem; }
+
+    /* Responsive */
+    @media(max-width:768px){ 
+      header { flex-direction:column; align-items:center; }
+      nav ul { flex-direction:column; gap:10px; text-align:center; }
+      .hero { flex-direction:column; text-align:center; }
+      .hero-logo-right img { margin-top:20px; width:120px; }
+    }
+    @media(max-width:480px){
+      .hero-content h2 { font-size:1.5rem; }
+      .hero-content p { font-size:0.95rem; }
+      .donate-left, .donate-right { padding:15px; }
+      .btn { padding:10px 18px; font-size:14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="Sambandha Nepal Logo" class="logo-img">
+      <h1 data-en="Sambandha Nepal" data-ne="सम्बन्ध नेपाल">Sambandha Nepal</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-en="Home" data-ne="गृहपृष्ठ">Home</a></li>
+        <li><a href="about.html" data-en="About Us" data-ne="हाम्रो बारेमा">About Us</a></li>
+        <li><a href="news.html" data-en="News" data-ne="समाचार">News</a></li>
+        <li><a href="donate.html" class="active" data-en="Donate" data-ne="दान गर्नुहोस्">Donate</a></li>
+        <li><a href="contact.html" data-en="Contact" data-ne="सम्पर्क">Contact</a></li>
+        <li><button id="lang-toggle">नेपाली</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero small">
+    <div class="hero-content">
+      <h2 data-en="Support Sambandha Nepal" data-ne="सम्बन्ध नेपाललाई सहयोग गर्नुहोस्">Support Sambandha Nepal</h2>
+      <p data-en="Your donation helps us promote responsible journalism and empower voices across Nepal."
+         data-ne="तपाईंको दानले जिम्मेवार पत्रकारिता प्रवर्द्धन गर्न र नेपालभरिका आवाजहरूलाई सशक्त बनाउन मद्दत गर्दछ।">
+        Your donation helps us promote responsible journalism and empower voices across Nepal.
+      </p>
+    </div>
+    <div class="hero-logo-right">
+      <img src="logo.png" alt="Sambandha Nepal Logo Right">
+    </div>
+  </section>
+
+  <!-- Donate Section -->
+  <section class="donate-section">
+    <div class="donate-left">
+      <h3 data-en="Scan to Donate" data-ne="दान गर्न स्क्यान गर्नुहोस्">Scan to Donate</h3>
+      <div class="qr-box">
+        <img src="qr.png" alt="Sambandha Nepal QR Code">
+      </div>
+      <a href="https://wa.me/9779800000000" class="btn" target="_blank" data-en="WhatsApp Us" data-ne="हामीलाई व्हाट्सएप गर्नुहोस्">WhatsApp Us</a>
+    </div>
+
+    <div class="donate-right">
+      <h3 data-en="Donation Form" data-ne="दान फारम">Donation Form</h3>
+      <form>
+        <input type="text" placeholder="Full Name" data-en-placeholder="Full Name" data-ne-placeholder="पूरा नाम" required>
+        <input type="email" placeholder="Email" data-en-placeholder="Email" data-ne-placeholder="इमेल ठेगाना" required>
+        <input type="number" placeholder="Donation Amount (NPR)" data-en-placeholder="Donation Amount (NPR)" data-ne-placeholder="दान रकम (नेपाली रूपैयाँ)" required>
+        <textarea placeholder="Message" data-en-placeholder="Message" data-ne-placeholder="सन्देश"></textarea>
+        <button type="submit" class="btn" data-en="Submit" data-ne="पेश गर्नुहोस्">Submit</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p data-en="© 2025 Sambandha Nepal Media. All rights reserved." data-ne="© २०२५ सम्बन्ध नेपाल मिडिया। सबै अधिकार सुरक्षित छन्।">
+      © 2025 Sambandha Nepal Media. All rights reserved.
+    </p>
+  </footer>
+
+  <!-- Language Toggle Script -->
+  <script>
+    const toggleButton = document.getElementById('lang-toggle');
+    let isNepali = false;
+
+    toggleButton.addEventListener('click', () => {
+      const elements = document.querySelectorAll('[data-en]');
+      elements.forEach(el => {
+        el.textContent = isNepali ? el.getAttribute('data-en') : el.getAttribute('data-ne');
+      });
+
+      const placeholders = document.querySelectorAll('[data-en-placeholder]');
+      placeholders.forEach(input => {
+        input.placeholder = isNepali ? input.getAttribute('data-en-placeholder') : input.getAttribute('data-ne-placeholder');
+      });
+
+      isNepali = !isNepali;
+      toggleButton.textContent = isNepali ? 'English' : 'नेपाली';
+    });
+  </script>
+
+</body>
+</html>

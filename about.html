@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - Sambandha Nepal</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { transition: all 0.3s ease; font-family: 'Poppins', sans-serif; margin:0; padding:0; background:#f4f4f9; color:#222; }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 15px 5%;
+      background-color: #003366;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-img {
+      width: 50px;
+      height: auto;
+    }
+
+    .logo-container h1 {
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    nav a, #lang-toggle {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    nav a.active { border-bottom: 2px solid #ffb703; padding-bottom: 2px; }
+    nav a:hover { color: #f4c542; }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 60px 5%;
+      background: #083b6f;
+      color: white;
+    }
+
+    .flag-bg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: url('img/nepal-flag.png') no-repeat center;
+      background-size: 60%;
+      opacity: 0.08;
+      z-index: 0;
+    }
+
+    .hero-content { max-width: 600px; z-index: 1; }
+    .hero-content h2 { font-size: 2rem; margin-bottom: 1rem; }
+    .hero-content p { font-size: 1rem; line-height: 1.6; }
+
+    .hero-logo-right img { width:150px; height:auto; z-index:1; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+
+    /* About Section */
+    .about-section {
+      padding: 50px 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-box {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .about-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .about-box h3 { color:#003366; margin-bottom:10px; }
+    .about-box p { color:#444; line-height:1.6; }
+
+    .contact-details { list-style:none; padding:0; margin-top:15px; }
+    .contact-details li { margin-bottom:8px; }
+    .contact-details a { color:#003366; text-decoration:none; }
+    .contact-details a:hover { text-decoration:underline; }
+
+    /* Footer */
+    footer { background:#003366; color:white; text-align:center; padding:15px 0; font-size:0.9rem; }
+
+    /* Responsive */
+    @media (max-width: 1024px) { .hero-content h2 { font-size:1.8rem; } }
+    @media (max-width: 768px) {
+      header { flex-direction: column; align-items: center; }
+      nav ul { flex-direction: column; gap:10px; text-align:center; }
+      .hero { flex-direction: column; text-align:center; }
+      .hero-logo-right img { margin-top:20px; width:120px; }
+    }
+    @media (max-width: 480px) {
+      .hero-content h2 { font-size:1.5rem; }
+      .hero-content p { font-size:0.95rem; }
+      .about-box { padding:20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="Sambandha Nepal Logo" class="logo-img">
+      <h1 data-en="Sambandha Nepal" data-ne="सम्बन्ध नेपाल">Sambandha Nepal</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-en="Home" data-ne="गृहपृष्ठ">Home</a></li>
+        <li><a href="about.html" class="active" data-en="About Us" data-ne="हाम्रो बारेमा">About Us</a></li>
+        <li><a href="news.html" data-en="News" data-ne="समाचार">News</a></li>
+        <li><a href="donate.html" data-en="Donate" data-ne="दान गर्नुहोस्">Donate</a></li>
+        <li><a href="contact.html" data-en="Contact" data-ne="सम्पर्क">Contact</a></li>
+        <li><button id="lang-toggle">नेपाली</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="flag-bg"></div>
+    <div class="hero-content">
+      <h2 data-en="About Sambandha Nepal" data-ne="सम्बन्ध नेपालको बारेमा">About Sambandha Nepal</h2>
+      <p data-en="Connecting communities across Nepal through truthful, community-centered journalism and creative storytelling."
+         data-ne="साँचो, समुदाय-केंद्रित पत्रकारिता र रचनात्मक कथावाचनमार्फत नेपालभरिका समुदायहरूलाई जोड्दै।">
+        Connecting communities across Nepal through truthful, community-centered journalism and creative storytelling.
+      </p>
+    </div>
+    <div class="hero-logo-right">
+      <img src="logo.png" alt="Sambandha Nepal Logo Right">
+    </div>
+  </section>
+
+  <!-- About Content Section -->
+  <section class="about-section">
+    <div class="about-box">
+      <h3 data-en="About Sambandha Nepal" data-ne="सम्बन्ध नेपालको बारेमा">About Sambandha Nepal</h3>
+      <p data-en="Sambandha Nepal Media connects communities across Nepal by delivering truthful, community-centered journalism and creative media. We share stories that inform, inspire, and bring people closer."
+         data-ne="सम्बन्ध नेपाल मिडियाले नेपालभरिका समुदायहरूलाई साँचो, समुदाय-केंद्रित पत्रकारिता र रचनात्मक मिडियामार्फत जोड्छ। हामी कथाहरू साझा गर्छौं जसले जानकारी दिन्छ, प्रेरित गर्छ, र मानिसहरूलाई नजिक ल्याउँछ।">
+        Sambandha Nepal Media connects communities across Nepal by delivering truthful, community-centered journalism and creative media. We share stories that inform, inspire, and bring people closer.
+      </p>
+      <ul class="contact-details">
+        <li>📧 <strong>Email:</strong> <a href="mailto:sambandhanepal1@gmail.com">sambandhanepal1@gmail.com</a></li>
+        <li>💬 <strong>WhatsApp:</strong> <a href="https://wa.me/9779800000000" target="_blank" data-en="Chat on WhatsApp" data-ne="व्हाट्सएपमा कुराकानी गर्नुहोस्">Chat on WhatsApp</a></li>
+      </ul>
+    </div>
+
+    <div class="about-box">
+      <h3 data-en="🌏 Our Vision" data-ne="🌏 हाम्रो दृष्टि">🌏 Our Vision</h3>
+      <p data-en="A connected, informed, and empowered Nepal where every community has a voice."
+         data-ne="एक जडित, जानकार र सशक्त नेपाल जहाँ प्रत्येक समुदायको आवाज छ।">
+        A connected, informed, and empowered Nepal where every community has a voice.
+      </p>
+    </div>
+
+    <div class="about-box">
+      <h3 data-en="🎯 Our Goals" data-ne="🎯 हाम्रो लक्ष्य">🎯 Our Goals</h3>
+      <p data-en="Inform citizens, promote inclusive dialogue, and support social development through responsible reporting."
+         data-ne="नागरिकलाई जानकारी दिनु, समावेशी संवाद प्रवर्द्धन गर्नु, र जिम्मेवार रिपोर्टिङमार्फत सामाजिक विकासलाई समर्थन गर्नु।">
+        Inform citizens, promote inclusive dialogue, and support social development through responsible reporting.
+      </p>
+    </div>
+
+    <div class="about-box">
+      <h3 data-en="❤️ How You Can Support" data-ne="❤️ तपाईं कसरी सहयोग गर्न सक्नुहुन्छ">❤️ How You Can Support</h3>
+      <p data-en="Share stories, follow our channels, and donate to sustain independent community journalism."
+         data-ne="कथाहरू साझा गर्नुहोस्, हाम्रा च्यानलहरूलाई फलो गर्नुहोस्, र स्वतन्त्र समुदाय पत्रकारिता कायम राख्न दान गर्नुहोस्।">
+        Share stories, follow our channels, and donate to sustain independent community journalism.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p data-en="© 2025 Sambandha Nepal. All rights reserved." data-ne="© २०२५ सम्बन्ध नेपाल। सबै अधिकार सुरक्षित छन्।">
+      © 2025 Sambandha Nepal. All rights reserved.
+    </p>
+  </footer>
+
+  <!-- Language Toggle Script -->
+  <script>
+    const toggleButton = document.getElementById('lang-toggle');
+    let isNepali = false;
+
+    toggleButton.addEventListener('click', () => {
+      const elements = document.querySelectorAll('[data-en]');
+      isNepali = !isNepali;
+      elements.forEach(el => {
+        el.textContent = isNepali ? el.getAttribute('data-ne') : el.getAttribute('data-en');
+      });
+      toggleButton.textContent = isNepali ? 'English' : 'नेपाली';
+    });
+  </script>
+
+</body>
+</html>

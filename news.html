@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News - Sambandha Nepal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: 'Poppins', sans-serif; margin:0; padding:0; background:#f4f4f9; color:#222; transition: all 0.3s ease; }
+
+    /* Header */
+    header {
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap:wrap;
+      padding:15px 5%;
+      background:#003366;
+    }
+    .logo-container { display:flex; align-items:center; gap:10px; }
+    .logo-img { width:50px; height:auto; }
+    .logo-container h1 { color:white; font-size:1.2rem; font-weight:600; }
+    nav ul { display:flex; list-style:none; gap:20px; flex-wrap:wrap; align-items:center; }
+    nav a, #lang-toggle { color:white; text-decoration:none; font-weight:500; font-size:1rem; background:none; border:none; cursor:pointer; transition:0.3s; }
+    nav a.active { border-bottom: 2px solid #ffb703; padding-bottom:2px; }
+    nav a:hover { color:#f4c542; }
+
+    /* Hero Section */
+    .hero { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; padding:50px 5%; background:#083b6f; color:white; }
+    .hero-content { max-width:600px; }
+    .hero-content h2 { font-size:2rem; margin-bottom:1rem; }
+    .hero-content p { font-size:1rem; line-height:1.6; }
+    .hero-logo-right img { width:150px; height:auto; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+
+    /* News Section */
+    .latest-news { padding:50px 5%; max-width:1200px; margin:0 auto; }
+    .news-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px; }
+    .news-card { background:white; padding:20px; border-radius:12px; box-shadow:0 3px 8px rgba(0,0,0,0.1); }
+    .news-card img { width:100%; border-radius:8px; margin-bottom:15px; }
+    .news-card h4 { color:#003366; margin-bottom:10px; font-size:1.2rem; }
+    .news-card p { font-size:0.95rem; line-height:1.5; }
+
+    /* Footer */
+    footer { background:#003366; color:white; text-align:center; padding:15px 0; font-size:0.9rem; }
+
+    /* Responsive */
+    @media(max-width:768px){ 
+      header { flex-direction:column; align-items:center; }
+      nav ul { flex-direction:column; gap:10px; text-align:center; }
+      .hero { flex-direction:column; text-align:center; }
+      .hero-logo-right img { margin-top:20px; width:120px; }
+    }
+    @media(max-width:480px){
+      .hero-content h2 { font-size:1.5rem; }
+      .hero-content p { font-size:0.95rem; }
+      .news-card h4 { font-size:1rem; }
+      .news-card p { font-size:0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="Sambandha Nepal Logo" class="logo-img">
+      <h1 data-en="Sambandha Nepal" data-ne="सम्बन्ध नेपाल">Sambandha Nepal</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-en="Home" data-ne="गृहपृष्ठ">Home</a></li>
+        <li><a href="about.html" data-en="About Us" data-ne="हाम्रो बारेमा">About Us</a></li>
+        <li><a href="news.html" class="active" data-en="News" data-ne="समाचार">News</a></li>
+        <li><a href="donate.html" data-en="Donate" data-ne="दान गर्नुहोस्">Donate</a></li>
+        <li><a href="contact.html" data-en="Contact" data-ne="सम्पर्क">Contact</a></li>
+        <li><button id="lang-toggle">नेपाली</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2 data-en="Latest News" data-ne="भर्खरका समाचार">Latest News</h2>
+      <p data-en="Explore the latest updates, events, and reports from across Nepal."
+         data-ne="नेपालभरिका नयाँ अपडेट, घटनाहरू र रिपोर्टहरू अन्वेषण गर्नुहोस्।">
+        Explore the latest updates, events, and reports from across Nepal.
+      </p>
+    </div>
+    <div class="hero-logo-right">
+      <img src="logo.png" alt="Sambandha Nepal Logo Right">
+    </div>
+  </section>
+
+  <!-- News Section -->
+  <section class="latest-news">
+    <div class="news-grid">
+      <div class="news-card">
+        <img src="img/news1.jpg" alt="News 1">
+        <h4 data-en="Local Election Coverage 2025" data-ne="स्थानीय चुनाव कभरेज २०२५">Local Election Coverage 2025</h4>
+        <p data-en="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+           data-ne="लोरम इप्सम डोलर साइट अमेट, कन्सेक्टेटर एडीपिसिंग एलिट।">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        </p>
+      </div>
+      <div class="news-card">
+        <img src="img/news2.jpg" alt="News 2">
+        <h4 data-en="New Social Development Project in Ilam" data-ne="इलाममा नयाँ सामाजिक विकास परियोजना">New Social Development Project in Ilam</h4>
+        <p data-en="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+           data-ne="लोरम इप्सम डोलर साइट अमेट, कन्सेक्टेटर एडीपिसिंग एलिट।">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        </p>
+      </div>
+      <div class="news-card">
+        <img src="img/news3.jpg" alt="News 3">
+        <h4 data-en="Environmental Journalism Summit 2025" data-ne="पर्यावरण पत्रकारिता सम्मेलन २०२५">Environmental Journalism Summit 2025</h4>
+        <p data-en="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+           data-ne="लोरम इप्सम डोलर साइट अमेट, कन्सेक्टेटर एडीपिसिंग एलिट।">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p data-en="© 2025 Sambandha Nepal. All rights reserved." data-ne="© २०२५ सम्बन्ध नेपाल। सबै अधिकार सुरक्षित छन्।">
+      © 2025 Sambandha Nepal. All rights reserved.
+    </p>
+  </footer>
+
+  <!-- Language Toggle Script -->
+  <script>
+    const toggleButton = document.getElementById('lang-toggle');
+    let isNepali = false;
+
+    toggleButton.addEventListener('click', () => {
+      const elements = document.querySelectorAll('[data-en]');
+      const placeholders = document.querySelectorAll('[data-en-placeholder]');
+
+      elements.forEach(el => {
+        el.textContent = isNepali ? el.getAttribute('data-en') : el.getAttribute('data-ne');
+      });
+
+      placeholders.forEach(input => {
+        input.placeholder = isNepali ? input.getAttribute('data-en-placeholder') : input.getAttribute('data-ne-placeholder');
+      });
+
+      isNepali = !isNepali;
+      toggleButton.textContent = isNepali ? 'English' : 'नेपाली';
+    });
+  </script>
+
+</body>
+</html>

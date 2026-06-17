@@ -1,0 +1,358 @@
+/* --- General Reset --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #f4f4f9;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* --- Header --- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  background-color: #003366;
+  color: white;
+  flex-wrap: wrap;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  height: 45px;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo-container h1 {
+  font-size: 1.2rem;
+  color: white;
+  font-weight: 600;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a, #lang-toggle {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav a:hover { color: #f4c542; }
+nav a.active { border-bottom: 2px solid #ffb703; padding-bottom: 2px; }
+
+/* --- Hero Section --- */
+.hero {
+  position: relative;
+  background: #083b6f;
+  color: white;
+  padding: 60px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.flag-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('img/nepal-flag.png') no-repeat center;
+  background-size: 60%;
+  opacity: 0.08;
+  animation: wave 6s infinite linear;
+}
+
+@keyframes wave {
+  0% { background-position: center 0px; }
+  50% { background-position: center 10px; }
+  100% { background-position: center 0px; }
+}
+
+.hero-content {
+  max-width: 600px;
+  z-index: 1;
+  text-align: left;
+}
+
+.hero-content h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.hero-buttons { margin-top: 20px; }
+
+.btn {
+  background: #f4c542;
+  padding: 10px 20px;
+  color: #003366;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 5px;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.btn.secondary { background: white; color: #003366; }
+.btn:hover { background: #e5b733; }
+
+.hero-logo-right img {
+  height: 150px;
+  width: auto;
+  animation: float 3s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* --- Latest News Section --- */
+.latest-news {
+  padding: 50px 5%;
+  background: white;
+  text-align: center;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.news-card {
+  background: #f9f9f9;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.news-card img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.news-card h4 { color: #003366; margin: 10px 0; font-size: 1.1rem; }
+.news-card p { font-size: 0.95rem; color: #444; line-height: 1.5; }
+
+/* --- About Section --- */
+.about-section {
+  padding: 60px 5%;
+  background: #f9fafc;
+}
+
+.about-section .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.about-box {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.about-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.about-box h3 { color: #003366; margin-bottom: 10px; }
+.about-box p { color: #444; line-height: 1.6; }
+
+/* --- Donate Section --- */
+.donate-section {
+  padding: 50px 5%;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.donate-left, .donate-right {
+  flex: 1 1 45%;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,50,0.1);
+}
+
+.donate-left h3, .donate-right h3 { color: #003366; margin-bottom: 15px; }
+
+.qr-box {
+  width: 100%;
+  max-width: 220px;
+  height: 220px;
+  border: 2px dashed #003366;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+  background-color: #f9f9f9;
+}
+
+.qr-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+.donate-left .btn {
+  background: #0066cc;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.donate-left .btn:hover { background: #004a99; }
+
+.donate-right form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.donate-right input,
+.donate-right textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+.donate-right button {
+  background: #0066cc;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.donate-right button:hover { background: #004a99; }
+
+/* --- Contact Section --- */
+.contact-section {
+  padding: 50px 5%;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.contact-info, .contact-form {
+  flex: 1 1 45%;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.contact-info h3, .contact-form h3 { color: #003366; margin-bottom: 15px; }
+
+.contact-info ul { list-style:none; }
+.contact-info li { margin-bottom: 10px; font-size: 0.95rem; }
+
+.contact-info a { color:#003366; text-decoration:none; }
+.contact-info a:hover { text-decoration:underline; }
+
+.contact-form form input,
+.contact-form form textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border:1px solid #ccc;
+}
+
+.contact-form form button {
+  background: #0066cc;
+  color:white;
+  padding: 12px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  transition: background 0.3s;
+}
+
+.contact-form form button:hover { background:#004a99; }
+
+/* --- Social Media Buttons --- */
+.social-links { margin-top: 20px; }
+.social-links h4 { color:#003366; margin-bottom:10px; }
+.social-btn { display:inline-block; margin-right:10px; padding:10px 18px; border-radius:8px; font-size:15px; text-decoration:none; color:white; font-weight:500; transition: all 0.3s ease; }
+.social-btn.fb { background-color:#1877f2; }
+.social-btn.ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4); }
+.social-btn:hover { opacity:0.85; }
+
+/* --- Footer --- */
+footer {
+  background:#003366;
+  color:white;
+  text-align:center;
+  padding:15px 0;
+  font-size:0.9rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .hero { flex-direction: column; text-align: center; }
+  .hero-logo-right img { margin-top:20px; }
+  nav ul { justify-content:center; gap:15px; }
+}
+
+@media (max-width: 768px) {
+  .donate-section, .contact-section, .about-section .container {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .donate-left, .donate-right, .contact-info, .contact-form {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h2 { font-size:1.5rem; }
+  .hero-content p { font-size:0.95rem; }
+  .news-card h4 { font-size:1rem; }
+  .news-card p { font-size:0.9rem; }
+  nav a, #lang-toggle { font-size:0.9rem; }
+}
